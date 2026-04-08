@@ -7,7 +7,7 @@ def add_task(title):
     task = {
         "id": len(tasks) + 1,
         "title": title,
-        "done": False,
+        "done": False, "priority": "normal"
     }
     tasks.append(task)
     save_tasks(tasks)
@@ -23,7 +23,8 @@ def list_tasks():
     print("\n--- Your Tasks ---")
     for task in tasks:
         status = "✓" if task["done"] else "○"
-        print(f"  [{task['id']}] {status} {task['title']}")
+        priority = task.get("priority", "normal")
+        print(f"  [{task['id']}] {status} [{priority}] {task['title']}")
     print()
 
 
